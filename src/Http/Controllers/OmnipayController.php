@@ -358,7 +358,7 @@ class OmnipayController extends Controller
      *
      * @return \Illuminate\Http\RedirectResponse
      */
-    public function refund(Transaction $transaction, int $amount = null)
+    public function refund(Transaction $transaction, ?int $amount = null)
     {
         if ($transaction->status === Transaction::STATUS_REFUND_FULLY) {
             return redirect()->back();
@@ -414,7 +414,7 @@ class OmnipayController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function notify(Transaction $transaction = null)
+    public function notify(Transaction $transaction)
     {
         Omnipay::setMerchant($transaction->merchant_id);
         $response = Omnipay::acceptNotification()->send();
